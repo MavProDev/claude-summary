@@ -78,5 +78,13 @@ Fetched 2026-12-31. Lines are copied as served; long lines are cut at 420 charac
 
 > | `description` | Yes | Max 1024 characters. Non-empty. Describes what the skill does and when to use it. |
 
+**https://code.claude.com/docs/en/skills.md**
+
+> * Any other combination: the commands run through the Bash tool when bash is available. When it isn't, they run through the PowerShell tool.
+
+**https://code.claude.com/docs/en/memory.md**
+
+> To store auto memory in a different location, set `autoMemoryDirectory` in your `settings.json`. It is read from any [settings scope](https://code.claude.com/docs/en/settings.md#settings-precedence): user, project, local, policy, or `--settings`.
+
 **Comparable tools** (README, default branch): m3talux/superbrain, remember-md/remember, muhammademanaftab/pulse, jojoprison/mnemo.
 **Official plugin**: obsidianmd/obsidian-skills at `43d0e1f`: seven skills, none about sessions.

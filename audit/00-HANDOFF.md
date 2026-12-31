@@ -8,14 +8,14 @@ Resumable record. A fresh session starts at "How to resume".
 |---|---|---|
 | 1 Audit | done 2026-12-31 | `audit/01-AUDIT.md`, `audit/evidence/repro-v1.sh`, pilot |
 | 2 Research | done 2026-12-31 | `audit/02-RESEARCH.md`, `audit/evidence/sources.md` |
-| 3 Plan | written 2026-12-31, in review | `audit/03-PLAN.md` |
+| 3 Plan | reviewed twice in parallel, revised; second pass running 2026-12-31 | `audit/03-PLAN.md`, `audit/reviews/` |
 | 4 to 7 | not started | |
 
 ## Open PRs
 
 | Branch | Base | PR | State | Next step |
 |---|---|---|---|---|
-| `modernize/summary-audit` | `master` | see the PR list | draft, no CI yet | reviews, then the owner's approval |
+| `modernize/summary-audit` | `master` | #1 | draft, no CI yet | reviews, then the owner's approval |
 
 ## Key facts
 
