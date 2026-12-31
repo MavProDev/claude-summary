@@ -17,7 +17,7 @@ Claude Code docs: `https://code.claude.com/docs/en/<page>.md`. Quotes are in `au
 | R | Verified current practice | Change | Source |
 |---|---|---|---|
 | R0 | Auto memory: notes Claude keeps for itself, per project, on by default locally ✔︎. `/export`: plain text of the conversation ✔︎. `/recap`: one line ✔︎. Sessions are saved and can be resumed, by default for 30 days ✔︎. `/export <file>` can write into a vault, and `autoMemoryDirectory` can move Claude's memory there ✔︎, but one is the raw conversation and the other is notes Claude writes for itself. None writes a readable note with decisions for you | Say what each is for; build only the missing part | `memory`, `commands`, `sessions` |
-| R0 | A personal skill reaches the CLI, Desktop and IDEs on that machine, not cloud or Cowork sessions. Skills enabled on claude.ai reach Cowork, cloud and signed-in terminals ✔︎ | Main path: local install. A cloud session can't see a local vault, so there the skill hands over the note as a file | `skills`, `platforms` |
+| R0 | A personal skill reaches the CLI, Desktop and IDEs on that machine, not cloud or Cowork sessions. Skills enabled on claude.ai reach Cowork, cloud and signed-in terminals ✔︎ | Main path: local install. A cloud session can't see a local vault, so there the skill shows the note in the reply | `skills`, `platforms` |
 | R1 | "may not work as a link: `# \| ^ : %% [[ ]]`" ✔︎ | Plain names without these or the characters Windows forbids | `Linking notes and files/Internal links.md` |
 | R1 | "Tags in YAML should always be formatted as a list" ✔︎; aliases too ✔︎ | List form; search aliases for duplicates | `Editing and formatting/Tags.md`, `Aliases.md` |
 | R2 | Compaction keeps requests and key snippets; early details may be lost ✔︎. The transcript format "is internal to Claude Code and changes between versions" ✔︎ | Don't parse transcripts. Say in the note when the start was compacted. Drop "full" claims | `how-claude-code-works`, `sessions` |
@@ -30,7 +30,7 @@ Claude Code docs: `https://code.claude.com/docs/en/<page>.md`. Quotes are in `au
 
 ## 2. Status of the beliefs in CLAIMS-AND-LIMITS §B
 
-B1 open (needs the real app). B2 open but moot: the rule is documented, the Windows case wasn't run. B3 open (measured in Phase 5). B4 moot: the skill asks instead.
+B1 open (needs the real app). B2 open but moot: the rule is documented, the Windows case wasn't run. B3 dropped (it no longer decides anything). B4 moot: the skill asks instead.
 
 ## E. Could not verify
 

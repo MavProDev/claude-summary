@@ -36,14 +36,17 @@ eval/                          cases, scorer, results
 
 Flow of `/summary [focus]`:
 1. **Find the vault**: `CLAUDE_SUMMARY_NOTES_DIR`, `CLAUDE_SUMMARY_VAULT_ROOT`, then `~/.config/claude-summary/config.json` (all as in version 1). Then version 1's default folder,
-   if it already holds notes. Otherwise ask once for the folder and save the answer; a missing `.obsidian` is mentioned, not refused. Never create a vault. No vault within reach, as
-   in a cloud session: show the note in the reply and write nothing.
+   if it already holds notes. The first one set wins; if its folder is missing, say so and ask, don't create it. If nothing is set, ask for the vault folder and save the answer. Inside a
+   vault that exists, the notes folder `ClaudeCode Notes` may be created. A missing `.obsidian` is mentioned, not refused. If the user has no vault here, or can't be asked (a cloud
+   session or a scheduled run), show the note in the reply and write nothing.
 2. **Collect**: the conversation, plus read-only git commands. Mark what isn't certain. Say so if the start was compacted.
 3. **Write one session note**: `Project — Topic — YYYY-MM-DD.md` in the notes folder. Fixed properties (`date`, `project`, `tags`, `status`). Sections: outcome, decisions with rejected
    options, changes, open items. Empty sections are left out. Secrets and private contact details are left out.
-4. **Link** only to notes that exist, found by name and alias.
+4. **Link** only to notes that exist, found by name and alias. A version 1 note called `[[X]].md` counts as existing, so it gets no twin, but it is mentioned as plain text, because a link to
+   it may not work. The report says once how many such notes there are.
 5. **Concept notes**: none by default. One when the session produced something reusable that no note covers, or when asked.
-6. **Session list**: `Claude sessions.base`, written once if missing. Obsidian keeps it current, and it includes version 1's notes through their tag.
+6. **Session list**: `Claude sessions.base`, written once if missing. Obsidian keeps it current, with version 1's notes through their tag, minus the old index note. It shows file name and file date, because old notes have no
+   properties. How it looks is part of DC10.
 7. **Check the draft before saving it** (links, properties, secrets), because a synced vault uploads at once. Then report in two or three lines.
 
 A second run in the same session writes Part 2 and links to Part 1, without editing it.
@@ -72,16 +75,17 @@ These are instructions to a model, not a lock. The README says so.
 | ClaudeSuite PR | Site entry, copy command, CLI list without `projects.md`, other tools' texts about Summary | DC9 | checks pass |
 | Release, same day | 1. DC10 and the legacy tag (owner). 2. Merge into `master`. 3. Merge ClaudeSuite, after its #5. 4. Publish the CLI. 5. Check the live files and site | all | each checked before the next |
 
-Each release step is its own owner approval. Going back: revert the merge through a PR.
+Each release step is its own owner approval. Going back: revert the merge through a PR, revert the site through a PR, and publish a new CLI version with the old file list.
 Default you can veto: merges into the integration branch `modernize/summary` happen without asking.
 
 **Your project names.** Version 1 told people to fill in `references/projects.md`, and every update overwrites it. The new CLI stops downloading it, so it survives from then on. Until
-the new CLI is published, an update with 1.4.0 still overwrites it, as it does today. The README and changelog say to copy it first.
+the new CLI is published, an update with 1.4.0 still overwrites it, as it does today. The README and changelog say to copy it first. The site's copy command leaves the file out from the
+same day. Publishing the CLI before the merge would close the gap of a few hours, but would hand out version 1 with a file missing, so the order stays.
 
 ## 6. Measurement
 
 **Arms**
-- *Control*: what someone could do without the skill. The request, the notes folder, and two lines of format: "One note per session, named Project — Topic — date, with properties
+- *Control*: what someone could do without the skill. The request, the notes folder, and two lines of format: "One note per session, at most 800 words, named Project — Topic — date, with properties
   date, project and tags. Link only to notes that exist; don't change other notes."
 - *Version 2*.
 - *Version 1*: three runs, only to describe before and after. It decides nothing.
@@ -93,30 +97,33 @@ decision reversed later, a secret and a phone number, a related note known by an
 key's hash is committed before any run, and the key is opened only for scoring. Two more version 2 cases: no vault configured (three steps, DC7), and a second run in one session.
 
 **Scoring**
-- *Hard checks* (DC1 to DC4) by script. A run without a note fails.
+- *Hard checks* (DC1 to DC4, DC6, DC7) by script. A table committed with the cases gives the expected result of each call: how many notes, which links, what must be absent. Normally that is one
+  note; for the no-vault question it is none, and for Part 2 it is two.
 - *Facts and reasons*: about 10 multiple-choice questions per case, each with "not stated" as an answer. A separate reader sees only the note, not which arm wrote it. The script
-  scores right 1, not stated 0, wrong -1. This catches a rejected option reported as chosen. The word limit stops copying the transcript from winning.
+  scores right 1, not stated 0, wrong -1. The reader gets the first 800 words. Questions about reasons are also reported on their own. This catches a rejected option reported as chosen. The word limit stops copying the transcript from winning.
 - I check 10% of the reader's answers by hand, at least three per arm.
 - Reported without deciding anything: words, tokens, questions asked, and how often each arm keeps one format.
 
 **Runs**: every case twice for the control and version 2 (32), version 1 three times, the two extra cases (5 calls): 40.
 
 **Release rule, fixed now**
-1. *Hard checks*: all version 2 runs pass. If one fails: one repair, a new freeze, then all version 2 runs again plus three new cases aimed at that failure. A second failure means no release.
+1. *Hard checks*: all version 2 calls pass, the two extra cases included. If one fails, I report it and ask before spending more: one repair, a new freeze, all version 2 runs again plus three
+   new cases aimed at that failure. A second failure means no release.
 2. *Facts*: version 2's average is at most 5 points (of 100) below the control's. Otherwise no release. No extra rounds.
-3. *If both pass but version 2 is no better than the control*: it can still replace version 1, which edits your notes and makes dead links. The README then says plainly that two lines in
+3. *"And why"* stays in the README only if version 2 answers at least 80% of the questions about reasons correctly.
+4. *Better than the control* means: the control fails hard checks in at least 3 of its 16 runs, or version 2's facts are at least 5 points higher. If rules 1 and 2 pass but neither is true, version 2 can still replace version 1, which edits your notes and makes dead links. The README then says plainly that two lines in
    your CLAUDE.md do much the same, and shows them. You decide between that and retiring Summary (summary-D3).
 
 Simulated: an equally good version passes the facts rule 89 to 98% of the time, one that is 10 points worse 3 to 11%, one 5 points worse about half the time. The spreads
-are assumptions. If the measured spread is larger, the results say what couldn't be told apart.
+are assumptions. For the hard checks, if 2% of calls slip, all 21 pass about 65% of the time; at 5%, about 34%. So a repair is quite possible. If the measured spread is larger, the results say what couldn't be told apart.
 
 **Limits**: about 20 clean runs don't prove "never": a fault in one run of ten would be missed about one time in eight. So the README gives the count. Fewer cases and runs than
 the program's usual 20 and 3, to save usage: the release depends on yes-or-no checks and one coarse comparison.
 
-**Cost**: so far 0.56 million tokens. The general agents of the pilot took about 100,000 per run, which is too much for 40 runs. Small agents with only Read, Write, Edit and Bash
+**Cost**: so far about 0.71 million tokens. The general agents of the pilot took about 100,000 per run, which is too much for 40 runs. Small agents with only Read, Write, Edit and Bash
 should need far less (other tools here measured 9,000 to 16,000 per call without Bash). I expect 1.5 to 2.5 million more in total: runs 0.6 to 1.4, readers and case writer 0.3, reviews
 0.6 to 0.8. Two trial runs come first; above 40,000 per run I stop and ask. **Limit: 3 million more; beyond that I ask again.** The small agents load only when a session starts, so the orchestrator
-starts one continuation session for the runs.
+starts one continuation session for the runs. A repair round isn't in the estimate and would be a new question to you.
 
 **Not measurable here**: the real Obsidian app (DC10) and starting the skill in a live session. You check both before release.
 
@@ -150,7 +157,7 @@ Automatic capture, search over old sessions, renaming version 1's notes, an Obsi
 - Clean names for new notes; old names untouched.
 - Reviews: two reviewers and one second-pass reviewer for this plan, with findings re-checked by the author instead of a separate agent for each, to save usage.
 
-- After review: the control gets the two format lines, so the comparison is fair (D-1). All findings and answers: `audit/reviews/plan-answers.md`.
+- After the first review: the control gets the two format lines, so the comparison is fair (D-1). All findings and answers: `audit/reviews/plan-answers.md`.
 
 **Owner decisions (answered)**: see above; none yet.
 
