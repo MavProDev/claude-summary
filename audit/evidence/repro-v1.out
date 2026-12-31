@@ -1,0 +1,20 @@
+1. Example frontmatter tags, parsed as YAML
+   tags: #pattern #architecture #ai #self-learning -> {'tags': None}
+   tags: #pattern #risk #safety #architecture -> {'tags': None}
+2. Description length: 1042 characters
+3. Concept names from the rules used as file names, as the pattern says
+   cannot create: [[shadcn/ui]].md
+   cannot create: [[OAuth/JWT]].md
+   ok: Circuit Breakers
+4. A link to a note, against the file name version 1 writes
+   link target: 'Circuit Breakers' | file name without .md: '[[Circuit Breakers]]' | equal: False
+5. No configuration and no vault: the documented default plus Step 1's mkdir
+<tmp>/home/Documents/Obsidian Vault/ClaudeCode Notes
+   not an Obsidian vault (no .obsidian folder), and nothing told the user
+6. git commands from Steps 0 and 2 in a repo whose every commit is from this session
+   git diff --stat with a staged new file prints: ''
+   git diff --stat HEAD~2 (N = 2 commits) fails: no such revision
+7. README manual install URL
+   HTTP 404
+8. File-time fallback in a folder without git
+   first 30 results: 29 from node_modules
