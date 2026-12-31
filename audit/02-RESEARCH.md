@@ -17,12 +17,12 @@ Claude Code docs: `https://code.claude.com/docs/en/<page>.md`. Quotes are in `au
 | R | Verified current practice | Change | Source |
 |---|---|---|---|
 | R0 | Auto memory: notes Claude keeps for itself, per project, on by default locally ✔︎. `/export`: plain text of the conversation ✔︎. `/recap`: one line ✔︎. Sessions are saved and can be resumed, by default for 30 days ✔︎. `/export <file>` can write into a vault, and `autoMemoryDirectory` can move Claude's memory there ✔︎, but one is the raw conversation and the other is notes Claude writes for itself. None writes a readable note with decisions for you | Say what each is for; build only the missing part | `memory`, `commands`, `sessions` |
-| R0 | A personal skill reaches the CLI, Desktop and IDEs on that machine, not cloud or Cowork sessions. Skills enabled on claude.ai reach Cowork, cloud and signed-in terminals ✔︎ | Main path: local install. A cloud session can't see a local vault, so there the skill shows the note in the reply | `skills`, `platforms` |
+| R0 | A personal skill reaches the CLI, Desktop and IDEs on that machine, not cloud or Cowork sessions. Skills enabled on claude.ai reach Cowork, cloud and signed-in terminals ✔︎ | Main path: local install. A cloud session sees a local vault only if the user connects a folder from their computer ✔︎; `CLAUDE_CODE_REMOTE` is `true` there ✔︎. So by default the skill shows the note in the reply | `skills`, `platforms` |
 | R1 | "may not work as a link: `# \| ^ : %% [[ ]]`" ✔︎ | Plain names without these or the characters Windows forbids | `Linking notes and files/Internal links.md` |
-| R1 | "Tags in YAML should always be formatted as a list" ✔︎; aliases too ✔︎ | List form; search aliases for duplicates | `Editing and formatting/Tags.md`, `Aliases.md` |
+| R1 | "Tags in YAML should always be formatted as a list" ✔︎; aliases too ✔︎. Obsidian writes `[[Note\|Alias]]` rather than `[[Alias]]` ✔︎ | List form; search aliases for duplicates; link to file names only | `Editing and formatting/Tags.md`, `Aliases.md` |
 | R2 | Compaction keeps requests and key snippets; early details may be lost ✔︎. The transcript format "is internal to Claude Code and changes between versions" ✔︎ | Don't parse transcripts. Say in the note when the start was compacted. Drop "full" claims | `how-claude-code-works`, `sessions` |
 | R2 | "A failed command aborts the entire skill invocation"; PowerShell is used on Windows without Git Bash ✔︎ | No injected commands | `skills` |
-| R3 | Backlinks is a core plugin ✔︎. Bases is a core plugin with filters and tables ✔︎ | No backlink edits. One `.base` file, created once, instead of a hand-kept index | `Plugins/Backlinks.md`, `Bases/Introduction to Bases.md` |
+| R3 | Backlinks is a core plugin ✔︎. Bases is a core plugin with filters and tables; its table view needs Obsidian 1.9 ✔︎ | No backlink edits. One `.base` file, created once, instead of a hand-kept index | `Plugins/Backlinks.md`, `Bases/Introduction to Bases.md` |
 | R4 | A vault has an `.obsidian` folder in its root by default ✔︎ | Check for it. Ask once where the vault is, remember the answer, never create one. The folder can be renamed, so a missing one is a warning, not a refusal. Obsidian's CLI can list vaults (`vaults verbose`), but only with the app running and the CLI switched on, so it isn't used | `Files and folders/Configuration folder.md` |
 | R5 | Several tools put sessions into Markdown vaults (superbrain, remember, pulse, mnemo), most of them automatically. They bring hooks, databases or their own vault. Obsidian Headless (open beta) can sync a vault to a machine without the app, a possible later route for cloud sessions | Stay the small one: one command, your vault, no background process | their READMEs |
 | R6 | Description at most 1,024 characters ✔︎; uploads to claude.ai accept only six keys ✔︎ | Stay inside both | `agentskills.io/specification`, `skills` |
@@ -37,6 +37,7 @@ B1 open (needs the real app). B2 open but moot: the rule is documented, the Wind
 | What | Why | What would settle it |
 |---|---|---|
 | Whether Obsidian follows `[[X]]` to a file named `[[X]].md` | No Obsidian here, and third-party programs aren't run | The owner clicks one link in their index note |
+| Whether a bare `[[Alias]]` link opens the note, and whether Bases is switched on by default | Not stated in the docs read | Not needed: links use file names, and the README says how to switch Bases on |
 | Whether a plain request is generally as good | One run | The evaluation |
 
 ## F. Owner decisions raised

@@ -8,7 +8,7 @@ Resumable record. A fresh session starts at "How to resume".
 |---|---|---|
 | 1 Audit | done 2026-12-31 | `audit/01-AUDIT.md`, `audit/evidence/repro-v1.sh`, pilot |
 | 2 Research | done 2026-12-31 | `audit/02-RESEARCH.md`, `audit/evidence/sources.md` |
-| 3 Plan | reviewed (two reviewers, then a second pass) and revised 2026-12-31; waiting for the owner's approval | `audit/03-PLAN.md`, `audit/reviews/` |
+| 3 Plan | reviewed three times (two reviewers, a second pass, the orchestrator's check) and revised 2026-12-31; waiting for the owner's approval | `audit/03-PLAN.md`, `audit/reviews/` |
 | 4 to 7 | not started | |
 
 ## Open PRs
@@ -28,6 +28,7 @@ Resumable record. A fresh session starts at "How to resume".
 | Pilot, one run each: plain 97,354 tokens, version 1 119,734 | agent usage, 2026-12-31 |
 | Tokens used by agents up to the plan: about 0.71 million (pilot 0.22, reviews 0.49) | agent usage, 2026-12-31 |
 | Subagents can't start subagents here (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`); not probed, because version 2 starts none | environment variable, 2026-12-31 |
+| An agent file added during a session isn't found here (two tries, 15 seconds apart), although the docs say it reloads. `.gitignore` excludes `.claude/`, so the agent file needs `git add -f` on its branch | tried 2026-12-31 |
 | Session depth 3 of 8 | session info |
 | Program prompt: user events `1872708b-5481-4da6-9469-a40e5f092ee1` (part 1) and `c08c9856-0706-49b8-8385-9711a55d053a` (part 2) of the first Summary session, `session_01JVdCbYXi9RfyANoZTn2XhA` | session events |
 
